@@ -1,10 +1,10 @@
 <div align="center">
   <br>
   <h1>lokey-frost-pack</h1>
-  <p><strong>面向 <a href="https://kianuni.github.io/Lokey-Audit/">Lokey</a>（1:1 原生手感 · 支持全拼/九宫格/双拼与一笔滑行的物理零联网 iOS 输入法）的 55.3 万词白霜外部词库包与零依赖编译器</strong></p>
+  <p><strong>面向 <a href="https://lokeyink.com/">Lokey</a>（1:1 原生手感 · 支持全拼/九宫格/双拼与一笔滑行的物理零联网 iOS 输入法）的 55.3 万词白霜外部词库包与零依赖编译器</strong></p>
   <p>只读 <code>mmap</code> 零内存拷贝热挂载（<code>41.84 MB</code> 单文件） · 支持本地 SHA-256 核验与 <code>--extra-dict</code> 定制个人 Rime 词表</p>
   <p>
-    <a href="https://kianuni.github.io/Lokey-Audit/"><strong>🌐 Lokey 产品官网</strong></a> ·
+    <a href="https://lokeyink.com/"><strong>🌐 Lokey 产品官网</strong></a> ·
     <a href="https://apps.apple.com/app/lokey/id6837653938"><strong>🍎 App Store 下载</strong></a> ·
     <a href="https://github.com/Kianuni/lokey-frost-pack/releases/latest"><strong>📦 下载最新 .lokeypack</strong></a> ·
     <a href="https://github.com/Kianuni/Lokey-Audit">🔒 零联网审计仓 (Lokey-Audit)</a> ·
@@ -13,7 +13,7 @@
   </p>
   <p>
     <a href="https://github.com/Kianuni/lokey-frost-pack/releases/latest"><img alt="Latest Release" src="https://img.shields.io/github/v/release/Kianuni/lokey-frost-pack?style=flat-square&color=0EA5E9&label=Latest%20Pack"></a>
-    <a href="https://kianuni.github.io/Lokey-Audit/"><img alt="Lokey Showcase" src="https://img.shields.io/badge/Lokey-Native%20Feel%20%C2%B7%20Offline-1D232A?style=flat-square"></a>
+    <a href="https://lokeyink.com/"><img alt="Lokey Showcase" src="https://img.shields.io/badge/Lokey-Native%20Feel%20%C2%B7%20Offline-1D232A?style=flat-square"></a>
     <a href="https://github.com/Kianuni/Lokey-Audit"><img alt="Zero Network Audit" src="https://img.shields.io/badge/Client-Zero--Network%20Auditable-1E7E45?style=flat-square"></a>
     <img alt="Word Count" src="https://img.shields.io/badge/Entries-553%2C352%20CN%20%7C%2041.84%20MB-6366F1?style=flat-square">
   </p>
@@ -25,7 +25,7 @@
 
 ## 中文说明
 
-`lokey-frost-pack` 是面向 **[Lokey](https://kianuni.github.io/Lokey-Audit/)**（1:1 原生手感、支持 26 键全拼与一笔滑行 / 九宫格 9 键 / 小鹤与自然码双拼、物理级零联网的 iOS 中文输入法）提供的**纯离线外部词库包与独立开源编译器仓库**。Lokey 内置端侧「**落墨 · Inkstone**」引擎，源码与二进制均不含任何网络框架或数据采集。
+`lokey-frost-pack` 是面向 **[Lokey](https://lokeyink.com/)**（1:1 原生手感、支持 26 键全拼与一笔滑行 / 九宫格 9 键 / 小鹤与自然码双拼、物理级零联网的 iOS 中文输入法）提供的**纯离线外部词库包与独立开源编译器仓库**。Lokey 内置端侧「**落墨 · Inkstone**」引擎，源码与二进制均不含任何网络框架或数据采集。
 
 ### 1. 项目定位与上游关系
 
@@ -108,9 +108,9 @@ python3 scripts/build_lokeypack.py \
 
 ## English
 
-> 🌐 **Host Keyboard Showcase**: **[Lokey · Native iOS Feel, Physically Zero-Network](https://kianuni.github.io/Lokey-Audit/)** · 🍎 **App Store**: **[Download on the App Store](https://apps.apple.com/app/lokey/id6837653938)** · Security Audit Repo: **[`Kianuni/Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit)** · Latest Release: **[`rime-frost.lokeypack`](https://github.com/Kianuni/lokey-frost-pack/releases/latest)**
+> 🌐 **Host Keyboard Showcase**: **[Lokey · Native iOS Feel, Physically Zero-Network](https://lokeyink.com/)** · 🍎 **App Store**: **[Download on the App Store](https://apps.apple.com/app/lokey/id6837653938)** · Security Audit Repo: **[`Kianuni/Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit)** · Latest Release: **[`rime-frost.lokeypack`](https://github.com/Kianuni/lokey-frost-pack/releases/latest)**
 
-`lokey-frost-pack` is a standalone, offline `.lokeypack` external lexicon pack and open-source compiler repository for **[Lokey](https://kianuni.github.io/Lokey-Audit/)**—an air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with single-stroke swipe, 9-key T9, and Xiaohe/Ziranma Shuangpin) pairing 1:1 native iOS ergonomics with the on-device **Inkstone** engine, with zero networking frameworks or telemetry in source or binary.
+`lokey-frost-pack` is a standalone, offline `.lokeypack` external lexicon pack and open-source compiler repository for **[Lokey](https://lokeyink.com/)**—an air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with single-stroke swipe, 9-key T9, and Xiaohe/Ziranma Shuangpin) pairing 1:1 native iOS ergonomics with the on-device **Inkstone** engine, with zero networking frameworks or telemetry in source or binary.
 
 ### 1. Relationship with Upstream `rime-frost` & Mobile Enhancements
 
