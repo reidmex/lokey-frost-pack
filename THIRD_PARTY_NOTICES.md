@@ -41,7 +41,7 @@
 
 ---
 
-## 4. Conversational Associations & Pre-Compiled On-Device Neural Weights (`v0.9.5`)
+## 4. Conversational Associations & Pre-Compiled On-Device Neural Weights (`v0.9.6`)
 
 - **Files**: `data/conversational-bigrams.tsv`, `data/conversational-assoc-v2.tsv`, `data/lnlm_backbone_v2.bin.zlib`, `data/lnlm_backbone_chars.txt`, `data/lokey_lnlm_bwd.bin`, `data/lokey_lntr.bin`, `data/lokey_lnlm_sem64.bin`
 - **Sources & Licenses**:
