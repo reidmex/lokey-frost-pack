@@ -40,6 +40,8 @@ jobs:
 
       - name: Check upstream rime-frost HEAD
         id: check
+        env:
+          FORCE_RELEASE: ${{ github.event.inputs.force_release }}
         run: |
           PINNED_SHA="$(sed -n 's/^RIME_FROST_COMMIT="\${RIME_FROST_COMMIT:-\([0-9a-f]\{40\}\)}"/\1/p' scripts/fetch_rime_frost.sh)"
           UPSTREAM_SHA="$(git ls-remote https://github.com/gaboolic/rime-frost.git HEAD | awk '{print $1}')"
@@ -49,7 +51,7 @@ jobs:
           fi
           echo "pinned_sha=$PINNED_SHA" >> "$GITHUB_OUTPUT"
           echo "upstream_sha=$UPSTREAM_SHA" >> "$GITHUB_OUTPUT"
-          if [[ "$PINNED_SHA" == "$UPSTREAM_SHA" && "${{ inputs.force_release }}" != "true" ]]; then
+          if [[ "$PINNED_SHA" == "$UPSTREAM_SHA" && "${FORCE_RELEASE:-false}" != "true" ]]; then
             echo "should_release=false" >> "$GITHUB_OUTPUT"
             echo "Upstream rime-frost is unchanged at $UPSTREAM_SHA; skipping release."
           else
