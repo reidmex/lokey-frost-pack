@@ -7,7 +7,7 @@
 ## 1. gaboolic/rime-frost (GPL-3.0)
 
 - **Upstream Repository**: https://github.com/gaboolic/rime-frost
-- **Pinned Baseline Commit**: `7c8a908a92fa67fe1be9279b523b3cf95366e27d` (`2026-11-09`)
+- **Pinned Baseline Commit**: `dd2b96d651da0f1221ec9112c4759a4819137a7a` (`2026-12-01`)
 - **License**: GNU General Public License v3.0 — see `LICENSE` and `LICENSES/rime-frost-GPL-3.0.txt`
 - **Scope in `.lokeypack`**: `scripts/build_lokeypack.py` compiles Chinese dictionary tables (`cn_dicts/*.dict.yaml`, `cn_dicts_cell/*.dict.yaml`), corpus frequency/orthography lists (`others/*.txt`), and English/CN-EN mixed tables (`en_dicts/*`) into `LKLF-v2` + `LNLM-v2` (`rime-frost.lokeypack`).
 - **Upstream Acknowledgements**: `gaboolic/rime-frost` acknowledges and builds upon projects including:
@@ -41,7 +41,7 @@
 
 ---
 
-## 4. Conversational Associations & Pre-Compiled On-Device Neural Weights (`v0.9.6`)
+## 4. Conversational Associations & Pre-Compiled On-Device Neural Weights (`v0.9.6+`)
 
 - **Files**: `data/conversational-bigrams.tsv`, `data/conversational-assoc-v2.tsv`, `data/lnlm_backbone_v2.bin.zlib`, `data/lnlm_backbone_chars.txt`, `data/lokey_lnlm_bwd.bin`, `data/lokey_lntr.bin`, `data/lokey_lnlm_sem64.bin`
 - **Sources & Licenses**:
