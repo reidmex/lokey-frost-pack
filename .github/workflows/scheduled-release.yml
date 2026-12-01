@@ -73,7 +73,7 @@ jobs:
           txt = p.read_text(encoding="utf-8")
           updated, n = re.subn(
               r'RIME_FROST_COMMIT="\$\{RIME_FROST_COMMIT:-[0-9a-f]{40}\}"',
-              f'RIME_FROST_COMMIT="${{RIME_FROST_COMMIT:-{sha}}}"',
+              'RIME_FROST_COMMIT="${RIME_FROST_COMMIT:-' + sha + '}"',
               txt,
               count=1,
           )
