@@ -82,7 +82,14 @@ jobs:
           PY
 
           ./scripts/fetch_rime_frost.sh
-          python3 scripts/build_lokeypack.py --manifest /tmp/manifest.json
+
+          EXTRA_ARGS=()
+          if [[ -f "dist/custom_words.txt" ]]; then
+            echo "Found dist/custom_words.txt, including in build..."
+            EXTRA_ARGS+=(--extra-dict "dist/custom_words.txt")
+          fi
+
+          python3 scripts/build_lokeypack.py --manifest /tmp/manifest.json "${EXTRA_ARGS[@]}"
           python3 scripts/verify_lokeypack.py dist/rime-frost.lokeypack --sha256-file dist/rime-frost.lokeypack.sha256
 
       - name: Compute next version tag & update README metadata
