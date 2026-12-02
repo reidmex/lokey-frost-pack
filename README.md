@@ -32,7 +32,7 @@
 - **词典底座（致敬开源上游）**：本项目的中文词汇表、多音字注音与基础词频底座源自开源项目 [`gaboolic/rime-frost`](https://github.com/gaboolic/rime-frost)（白霜词库，承袭雾凇拼音体系），固定基线提交 `cd92d304e8076e39e3ebca93c4c46f64ef538829`（`2026-12-02`）。白霜词库提供了扎实的现代汉语词表覆盖、字音校勘与基础词频，特此向上游作者与社区贡献者致谢。
 - **移动端零拷贝与端侧神经层（本仓核心工作）**：针对**手机触屏无键程 26 键快打易误触**与 **iOS 键盘扩展严苛内存上限**两大移动端痛点，`lokey-frost-pack` 并非简单的词表格式转码，而是在白霜词表底座之上离线构建了单文件零拷贝二进制索引与四层端侧轻量神经模型：
   1. **41.88 MB 单文件零内存拷贝挂载（`LKLF-v2` + `mmap`）**：无需将词典解压或读入堆内存，直接以只读内存映射（`NSData(options: [.mappedIfSafe])`）热挂载 `554,270` 条中文词条、`80,447` 条简拼索引与 `21,328` 条英文/中英混输词条，兼顾大词量与键盘毫秒级冷启动。
-  2. **前向 + 逆向双向整句消歧（`LNLM-v2` + `LNBR-v2`）**：内置 `32,768` 个 32 维神经词向量、`7,863` 个神经字向量、`397,180` 条上下文搭配与排序边（覆盖双字/多字语境衔接及 `1,600` 组高频易混同音词专项消歧），配合逆向句首重排模型，显著降低长句输入“句首同音词选错”导致的返工。
+  2. **前向 + 逆向双向整句消歧（`LNLM-v2` + `LNBR-v2`）**：内置 `32,768` 个 32 维神经词向量、`7,863` 个神经字向量、`397,179` 条上下文搭配与排序边（覆盖双字/多字语境衔接及 `1,600` 组高频易混同音词专项消歧），配合逆向句首重排模型，显著降低长句输入“句首同音词选错”导致的返工。
   3. **26 键触屏盲打纠错重排（`LNTR-v1`）**：针对手机小屏拇指快打常见的邻键误触（如 `g/h`、`i/o`、`n/m`），在多条近似拼音路径间结合整句语义通顺度重排，提升盲打容错率。
   4. **64 维跨句语义话题记忆（`LNS6-v1`）**：基于纯本机滑动窗口维护上下文语义向量，上文出现特定领域词汇后，后续简短同音拼音自动向当前话题语境倾斜。
 
@@ -44,9 +44,9 @@
 ### 3. 技术规格与 SHA-256 校验
 
 - **二进制结构**：`LKLF-v2` 主词库段 + `LNLM-v2`（32 维 SIMD 前向神经打分段）+ `LKEX v1` 单文件扩展段（内嵌 `LNBR-v2` `200,566 B`、`LNTR-v1` `46,768 B`、`LNS6-v1` `3,160,272 B`）+ `EOF-16` 尾部校验（不含表情或简繁转换表）。
-- **当前发布版本**：`v0.0.1`（兼容 Lokey `1.0` 及后续版本）
-- **文件大小**：`43,919,208` 字节（`41.88 MB`）
-- **SHA-256**：`65496feb7bee2f8f13823ed14a536223ea5e8cf967bc7d8cb67db62d57bedc3a`
+- **当前发布版本**：`v0.0.2`（兼容 Lokey `1.0` 及后续版本）
+- **文件大小**：`43,919,256` 字节（`41.88 MB`）
+- **SHA-256**：`f1fa4434230db4c0f5080600229af7dff281b9fd5b669a70455188262c317af5`
 
 从 [GitHub Releases](https://github.com/Kianuni/lokey-frost-pack/releases/latest) 下载 `rime-frost.lokeypack` 与 `rime-frost.lokeypack.sha256` 至同一目录后，可在终端核验完整性：
 
@@ -117,7 +117,7 @@ python3 scripts/build_lokeypack.py \
 - **Dictionary Foundation (Upstream Credit)**: The Chinese vocabulary, polyphone readings, and baseline word frequencies originate from [`gaboolic/rime-frost`](https://github.com/gaboolic/rime-frost) (pinned at commit `cd92d304e8076e39e3ebca93c4c46f64ef538829`, `2026-12-02`), building upon the Rime Ice ecosystem. We gratefully acknowledge the upstream maintainers and contributors for their meticulous dictionary curation.
 - **Zero-Copy Indexing & On-Device Neural Reranking (What This Repo Adds)**: Rather than a plain YAML-to-binary format conversion, `lokey-frost-pack` addresses two mobile-specific constraints—**eyes-free 26-key touchscreen thumb typing** and **strict iOS keyboard extension memory limits**—by compiling four on-device capabilities into a single memory-mapped file:
   1. **41.88 MB Single-File Zero-Copy `mmap` (`LKLF-v2`)**: Mounts `554,270` Chinese words, `80,447` Jianpin entries, and `21,328` English/CN-EN mixed entries via read-only `NSData(options: [.mappedIfSafe])` with zero heap copy overhead.
-  2. **Forward + Backward Neural Sentence Disambiguation (`LNLM-v2` + `LNBR-v2`)**: Combines `32,768` 32-dim word vectors, `7,863` character vectors, `397,180` contextual association/ranking edges (including `1,600` targeted homophone disambiguation pairs), and a backward sentence-initial reranker to prevent early homophone misselections in long sentences.
+  2. **Forward + Backward Neural Sentence Disambiguation (`LNLM-v2` + `LNBR-v2`)**: Combines `32,768` 32-dim word vectors, `7,863` character vectors, `397,179` contextual association/ranking edges (including `1,600` targeted homophone disambiguation pairs), and a backward sentence-initial reranker to prevent early homophone misselections in long sentences.
   3. **26-Key Blind-Typing Typo Reranker (`LNTR-v1`)**: Re-scores competing adjacent-key typo hypotheses by full-sentence fluency during fast mobile thumb typing.
   4. **64-Dim Cross-Sentence Semantic Topic Memory (`LNS6-v1`)**: Maintains an on-device sliding semantic vector so short ambiguous Pinyin inputs naturally adapt to the active conversation topic.
 
@@ -129,9 +129,9 @@ python3 scripts/build_lokeypack.py \
 ### 3. Specifications & SHA-256 Checksum
 
 - **Binary Layout**: `LKLF-v2` base lexicon + `LNLM-v2` (32-dim SIMD forward scorer) + `LKEX v1` single-file extension (`LNBR-v2` `200,566 B`, `LNTR-v1` `46,768 B`, `LNS6-v1` `3,160,272 B`) + `EOF-16` trailer (backward-compatible with older clients; excludes Emoji/OpenCC assets).
-- **Release**: `v0.0.1` (compatible with Lokey `1.0`+)
-- **Size**: `43,919,208` bytes (`41.88 MB`)
-- **SHA-256**: `65496feb7bee2f8f13823ed14a536223ea5e8cf967bc7d8cb67db62d57bedc3a`
+- **Release**: `v0.0.2` (compatible with Lokey `1.0`+)
+- **Size**: `43,919,256` bytes (`41.88 MB`)
+- **SHA-256**: `f1fa4434230db4c0f5080600229af7dff281b9fd5b669a70455188262c317af5`
 
 ```bash
 shasum -a 256 -c rime-frost.lokeypack.sha256
