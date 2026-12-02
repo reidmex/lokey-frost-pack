@@ -153,6 +153,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Release ${NEXT_TAG}: sync upstream vocabulary (${UPSTREAM_SHORT}, ${UPSTREAM_DATE})"
           fi
+          git pull --rebase origin main
           git tag -a "${NEXT_TAG}" -m "Release ${NEXT_TAG}"
           git push origin HEAD:main
           git push origin "${NEXT_TAG}"
