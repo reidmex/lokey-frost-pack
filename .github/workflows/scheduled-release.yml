@@ -1,6 +1,11 @@
 name: Scheduled Upstream Sync & Release
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "dist/custom_words.txt"
   schedule:
     # Run on the 1st day of every month at 03:17 UTC
     - cron: "17 3 1 * *"
@@ -51,7 +56,7 @@ jobs:
           fi
           echo "pinned_sha=$PINNED_SHA" >> "$GITHUB_OUTPUT"
           echo "upstream_sha=$UPSTREAM_SHA" >> "$GITHUB_OUTPUT"
-          if [[ "$PINNED_SHA" == "$UPSTREAM_SHA" && "${FORCE_RELEASE:-false}" != "true" ]]; then
+          if [[ "$PINNED_SHA" == "$UPSTREAM_SHA" && "${FORCE_RELEASE:-false}" != "true" && "${GITHUB_EVENT_NAME}" != "push" ]]; then
             echo "should_release=false" >> "$GITHUB_OUTPUT"
             echo "Upstream rime-frost is unchanged at $UPSTREAM_SHA; skipping release."
           else
