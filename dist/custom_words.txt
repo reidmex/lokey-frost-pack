@@ -1,4 +1,4 @@
-慢慢撸	man man lu	100
-马勒戈壁	ma le ge bi	100
-贾庙	jia miao	100
-李坳	li ao	100
+慢慢撸	man man lu	10000
+马勒戈壁	ma le ge bi	10000
+贾庙	jia miao	10000
+李坳	li ao	10000
