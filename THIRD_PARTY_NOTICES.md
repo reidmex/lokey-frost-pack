@@ -7,7 +7,7 @@
 ## 1. gaboolic/rime-frost (GPL-3.0)
 
 - **Upstream Repository**: https://github.com/gaboolic/rime-frost
-- **Pinned Baseline Commit**: `cd92d304e8076e39e3ebca93c4c46f64ef538829` (`2026-12-02`)
+- **Pinned Baseline Commit**: `76baf497f06ed246f93bc0ff5e3f85210c45c024` (`2026-12-04`)
 - **License**: GNU General Public License v3.0 — see `LICENSE` and `LICENSES/rime-frost-GPL-3.0.txt`
 - **Scope in `.lokeypack`**: `scripts/build_lokeypack.py` compiles Chinese dictionary tables (`cn_dicts/*.dict.yaml`, `cn_dicts_cell/*.dict.yaml`), corpus frequency/orthography lists (`others/*.txt`), and English/CN-EN mixed tables (`en_dicts/*`) into `LKLF-v2` + `LNLM-v2` (`rime-frost.lokeypack`).
 - **Upstream Acknowledgements**: `gaboolic/rime-frost` acknowledges and builds upon projects including:
